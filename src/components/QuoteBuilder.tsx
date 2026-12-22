@@ -1,8 +1,9 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowLeft, Calculator, Weight } from "lucide-react";
 import Reveal from "./Reveal";
 import { SERVICES, THICKNESS_GUIDE } from "../data/content";
 import { SITE } from "../config/site";
+import { trackEvent } from "../crm/store";
 
 /**
  * أداة تفاعلية: اختيار الخدمة والسماكة والأبعاد لحساب مساحة اللوح ووزنه التقريبي
@@ -23,6 +24,23 @@ export default function QuoteBuilder({ onSend }: QuoteBuilderProps) {
   const [widthCm, setWidthCm] = useState("");
   const [heightCm, setHeightCm] = useState("");
 
+  // ── قياس أداء الحاسبة (يُغذّي لوحة CRM) ──
+  const viewTrackedRef = useRef(false);
+  const startedRef = useRef(false);
+  const dimsTrackedRef = useRef(false);
+
+  useEffect(() => {
+    if (viewTrackedRef.current) return;
+    viewTrackedRef.current = true;
+    trackEvent("calc_view");
+  }, []);
+
+  const markStarted = () => {
+    if (startedRef.current) return;
+    startedRef.current = true;
+    trackEvent("calc_started", { service, thickness, finish });
+  };
+
   const calc = useMemo(() => {
     const w = parseFloat(widthCm);
     const h = parseFloat(heightCm);
@@ -31,6 +49,20 @@ export default function QuoteBuilder({ onSend }: QuoteBuilderProps) {
     const weightKg = area * (thickness / 1000) * 2500; // كغ تقريبي
     return { area, weightKg };
   }, [widthCm, heightCm, thickness]);
+
+  useEffect(() => {
+    if (calc && !dimsTrackedRef.current) {
+      dimsTrackedRef.current = true;
+      trackEvent("calc_dimension_complete", {
+        service,
+        thickness,
+        finish,
+        area: Number(calc.area.toFixed(2)),
+        weight: Number(calc.weightKg.toFixed(1)),
+      });
+    }
+    if (!calc) dimsTrackedRef.current = false;
+  }, [calc, service, thickness, finish]);
 
   const buildMessage = () => {
     const lines = [
@@ -99,7 +131,7 @@ export default function QuoteBuilder({ onSend }: QuoteBuilderProps) {
                   id="qb-service"
                   className="field"
                   value={service}
-                  onChange={(e) => setService(e.target.value)}
+                  onChange={(e) => { markStarted(); setService(e.target.value); trackEvent("calc_service", { service: e.target.value }); }}
                 >
                   {SERVICES.map((s) => (
                     <option key={s.id} value={s.title}>
@@ -121,7 +153,7 @@ export default function QuoteBuilder({ onSend }: QuoteBuilderProps) {
                       type="button"
                       role="radio"
                       aria-checked={thickness === t.mm}
-                      onClick={() => setThickness(t.mm)}
+                      onClick={() => { markStarted(); setThickness(t.mm); trackEvent("calc_thickness", { thickness: t.mm, service, finish }); }}
                       className={`rounded-full px-4 py-2 font-latin text-sm font-semibold transition ${
                         thickness === t.mm
                           ? "bg-accent text-[#07333f]"
@@ -146,7 +178,7 @@ export default function QuoteBuilder({ onSend }: QuoteBuilderProps) {
                       type="button"
                       role="radio"
                       aria-checked={finish === f}
-                      onClick={() => setFinish(f)}
+                      onClick={() => { markStarted(); setFinish(f); trackEvent("calc_finish", { finish: f, thickness, service }); }}
                       className={`rounded-full px-4 py-2 text-sm font-medium transition ${
                         finish === f
                           ? "bg-accent text-[#07333f]"
@@ -176,7 +208,7 @@ export default function QuoteBuilder({ onSend }: QuoteBuilderProps) {
                       placeholder="العرض (سم)"
                       className="field text-left font-latin"
                       value={widthCm}
-                      onChange={(e) => setWidthCm(e.target.value)}
+                      onChange={(e) => { markStarted(); setWidthCm(e.target.value); }}
                       dir="ltr"
                     />
                   </div>
@@ -192,7 +224,7 @@ export default function QuoteBuilder({ onSend }: QuoteBuilderProps) {
                       placeholder="الارتفاع (سم)"
                       className="field text-left font-latin"
                       value={heightCm}
-                      onChange={(e) => setHeightCm(e.target.value)}
+                      onChange={(e) => { markStarted(); setHeightCm(e.target.value); }}
                       dir="ltr"
                     />
                   </div>
@@ -228,7 +260,16 @@ export default function QuoteBuilder({ onSend }: QuoteBuilderProps) {
 
               <button
                 type="button"
-                onClick={() => onSend({ service, message: buildMessage() })}
+                onClick={() => {
+                  trackEvent("calc_continue", {
+                    service,
+                    thickness,
+                    finish,
+                    area: calc ? Number(calc.area.toFixed(2)) : undefined,
+                    weight: calc ? Number(calc.weightKg.toFixed(1)) : undefined,
+                  });
+                  onSend({ service, message: buildMessage() });
+                }}
                 className="group inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-accent px-7 py-4 text-base font-bold text-[#07333f] transition hover:-translate-y-0.5 hover:bg-ice sm:w-auto"
               >
                 تابع إرسال الطلب في نموذج التواصل

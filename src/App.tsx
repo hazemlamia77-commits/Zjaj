@@ -1,4 +1,4 @@
-import { useCallback, useState } from "react";
+import { Suspense, lazy, useCallback, useEffect, useState } from "react";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import Marquee from "./components/Marquee";
@@ -12,9 +12,32 @@ import Faq from "./components/Faq";
 import Contact, { type ContactPrefill } from "./components/Contact";
 import Footer from "./components/Footer";
 import FloatingContact from "./components/FloatingContact";
+const CrmApp = lazy(() => import("./crm/CrmApp"));
 
 export default function App() {
   const [prefill, setPrefill] = useState<ContactPrefill | null>(null);
+  const [routeHash, setRouteHash] = useState(() => window.location.hash);
+
+  // مسار لوحة التحكم: ‎#/crm‎ يفتح نظام إدارة العملاء بدل الموقع العام
+  useEffect(() => {
+    const onHash = () => setRouteHash(window.location.hash);
+    window.addEventListener("hashchange", onHash);
+    return () => window.removeEventListener("hashchange", onHash);
+  }, []);
+
+  if (routeHash.startsWith("#/crm")) {
+    return (
+      <Suspense
+        fallback={
+          <div className="flex min-h-svh items-center justify-center bg-ink text-steel" role="status">
+            جارٍ تحميل لوحة إدارة العملاء…
+          </div>
+        }
+      >
+        <CrmApp />
+      </Suspense>
+    );
+  }
 
   /** تعبئة نموذج التواصل مسبقًا من بطاقة خدمة أو من حاسبة المساحة، ثم التمرير إليه */
   const goToContact = useCallback((data: { service?: string; message?: string }) => {

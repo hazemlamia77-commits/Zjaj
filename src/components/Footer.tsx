@@ -1,4 +1,4 @@
-import { Instagram, MessageCircle, Phone } from "lucide-react";
+import { Instagram, LockKeyhole, MessageCircle, Phone } from "lucide-react";
 import Logo from "./Logo";
 import { SITE, primaryChatLink, hasWhatsapp } from "../config/site";
 
@@ -59,6 +59,14 @@ export default function Footer() {
               <Instagram size={19} />
             </a>
             <a
+              href="#/crm"
+              aria-label="دخول لوحة إدارة العملاء"
+              title="لوحة إدارة العملاء CRM"
+              className="flex h-11 w-11 items-center justify-center rounded-full border border-white/15 text-steel transition hover:border-accent hover:text-accent"
+            >
+              <LockKeyhole size={19} />
+            </a>
+            <a
               href={primaryChatLink()}
               target="_blank"
               rel="noopener noreferrer"
@@ -72,6 +80,12 @@ export default function Footer() {
 
         <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-white/8 pt-7 text-sm text-steel md:flex-row">
           <p>© {year} {SITE.orgName}. جميع الحقوق محفوظة.</p>
+          <a
+            href="#/crm"
+            className="font-semibold text-steel transition hover:text-accent"
+          >
+            لوحة إدارة العملاء
+          </a>
           <p className="flex items-center gap-2">
             تابع أحدث أعمالنا على إنستغرام
             <a

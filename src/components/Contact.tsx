@@ -15,6 +15,7 @@ import {
 import Reveal from "./Reveal";
 import { SERVICES } from "../data/content";
 import { SITE, whatsappLink, hasWhatsapp } from "../config/site";
+import { createLead, trackEvent } from "../crm/store";
 
 export interface ContactPrefill {
   nonce: number;
@@ -95,6 +96,24 @@ export default function Contact({ prefill }: ContactProps) {
     if (!validate()) return;
     const message = buildMessage();
     setSentMessage(message);
+
+    // إنشاء عميل محتمل تلقائيًا في CRM + قياس تحويل الحاسبة/النموذج
+    const fromCalculator = form.details.includes("سماكة الزجاج المطلوبة");
+    const thicknessMatch = form.details.match(/سماكة الزجاج المطلوبة:\s*(\d+)/);
+    const areaMatch = form.details.match(/مساحة تقديرية\s*([\d.]+)/);
+    createLead({
+      name: form.name,
+      phone: form.phone,
+      service: form.service,
+      city: form.city,
+      details: form.details,
+      source: fromCalculator ? "حاسبة عرض السعر" : "الموقع",
+    });
+    trackEvent("lead_submitted", {
+      service: form.service,
+      thickness: thicknessMatch ? Number(thicknessMatch[1]) : undefined,
+      area: areaMatch ? Number(areaMatch[1]) : undefined,
+    });
     setCopied(false);
 
     const wa = whatsappLink(message);

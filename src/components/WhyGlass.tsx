@@ -4,6 +4,7 @@ import { Check } from "lucide-react";
 import Reveal from "./Reveal";
 import SectionHeading from "./SectionHeading";
 import { ADVANTAGES, THICKNESS_GUIDE } from "../data/content";
+import { trackEvent } from "../crm/store";
 
 /** لماذا الزجاج المقسّى + دليل تفاعلي لسماكات الألواح الشائعة */
 export default function WhyGlass() {
@@ -76,7 +77,7 @@ export default function WhyGlass() {
                         type="button"
                         role="tab"
                         aria-selected={isActive}
-                        onClick={() => setSelected(t)}
+                        onClick={() => { setSelected(t); trackEvent("guide_thickness", { thickness: t.mm }); }}
                         className={`rounded-full px-5 py-2.5 font-latin text-sm font-semibold transition ${
                           isActive
                             ? "bg-accent text-[#07333f] shadow-[0_8px_22px_rgba(121,201,221,0.4)]"
