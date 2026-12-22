@@ -1,4 +1,4 @@
-import { Instagram, MessageCircle } from "lucide-react";
+import { Instagram, MessageCircle, Phone } from "lucide-react";
 import Logo from "./Logo";
 import { SITE, primaryChatLink, hasWhatsapp } from "../config/site";
 
@@ -20,8 +20,20 @@ export default function Footer() {
           <div>
             <Logo />
             <p className="mt-4 max-w-sm text-sm leading-7 text-steel">
-              {SITE.tagline} — واجهات وأبواب ودرابزين وكبائن دش وفواصل داخلية بأبعاد دقيقة على مساحتك.
+              {SITE.orgName} — {SITE.tagline} في {SITE.location}. واجهات وأبواب ودرابزين وكبائن دش وفواصل ومرايات بأبعاد دقيقة على مساحتك.
             </p>
+            {SITE.phoneDisplay && (
+              <a
+                href={`tel:${SITE.phoneDisplay.replace(/\s/g, "")}`}
+                className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-paper transition hover:text-accent"
+                aria-label={`اتصل بـ ${SITE.name} على ${SITE.phoneDisplay}`}
+              >
+                <Phone size={16} className="text-accent" aria-hidden="true" />
+                <span dir="ltr" className="font-latin tracking-wide">
+                  {SITE.phoneDisplay}
+                </span>
+              </a>
+            )}
           </div>
 
           <nav aria-label="روابط التذييل">
@@ -59,7 +71,7 @@ export default function Footer() {
         </div>
 
         <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-white/8 pt-7 text-sm text-steel md:flex-row">
-          <p>© {year} {SITE.name}. جميع الحقوق محفوظة.</p>
+          <p>© {year} {SITE.orgName}. جميع الحقوق محفوظة.</p>
           <p className="flex items-center gap-2">
             تابع أحدث أعمالنا على إنستغرام
             <a

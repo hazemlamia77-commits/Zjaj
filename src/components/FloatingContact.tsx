@@ -37,12 +37,14 @@ export default function FloatingContact() {
           target="_blank"
           rel="noopener noreferrer"
           aria-label={hasWhatsapp ? "راسل زجاج سكريت عبر واتساب" : "راسل زجاج سكريت عبر إنستغرام"}
-          className="group fixed bottom-5 left-5 z-40 flex items-center gap-2.5 rounded-full bg-accent py-3 pl-5 pr-4 font-bold text-[#07333f] shadow-[0_16px_40px_rgba(0,0,0,0.45)] transition hover:bg-ice"
+          className={`group fixed bottom-5 left-5 z-40 flex items-center gap-2.5 rounded-full py-3 pl-5 pr-4 font-bold shadow-[0_16px_40px_rgba(0,0,0,0.45)] transition ${
+            hasWhatsapp ? "bg-[#25D366] text-white hover:bg-[#1eb85a]" : "bg-accent text-[#07333f] hover:bg-ice"
+          }`}
         >
           <span className="relative flex h-6 w-6 items-center justify-center">
             <span
               aria-hidden="true"
-              className="absolute inset-0 animate-ping rounded-full bg-[#07333f]/25 [animation-duration:2.2s]"
+              className="absolute inset-0 animate-ping rounded-full bg-white/35 [animation-duration:2.2s]"
             />
             <Icon size={21} className="relative" aria-hidden="true" />
           </span>

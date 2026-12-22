@@ -1,6 +1,6 @@
 import { Suspense, lazy, useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { ArrowDown, ArrowLeft, Instagram, Ruler, ShieldCheck, Sparkles } from "lucide-react";
+import { ArrowDown, ArrowLeft, Instagram, MessageCircle, Ruler, ShieldCheck, Sparkles } from "lucide-react";
 import { SITE, primaryChatLink, hasWhatsapp } from "../config/site";
 
 // يُحمّل مشهد Three.js في حزمة منفصلة كسولة كي لا يثقل التحميل الأول
@@ -74,8 +74,8 @@ export default function Hero() {
             {...fadeUp(0.28)}
             className="mt-6 max-w-xl text-lg leading-9 text-[#c3d2d9]"
           >
-            أعمال زجاج معمارية من السيكوريت المقسّى حراريًا — واجهات وأبواب ودرابزين
-            وكبائن دش وفواصل داخلية، تُنفّذ بأبعاد مضبوطة على مساحتك من أول قياس حتى التركيب.
+            توريد وتركيب زجاج السيكوريت المقسّى حراريًا والمرايات في الدمام وجميع أنحاء
+            المملكة — واجهات وأبواب منزلقة ودرابزين وكبائن دش وفواصل داخلية، بأبعاد مضبوطة على مساحتك.
           </motion.p>
 
           <motion.div {...fadeUp(0.42)} className="mt-9 flex flex-wrap items-center gap-4">
@@ -92,15 +92,27 @@ export default function Hero() {
             >
               اكتشف أعمالنا
             </a>
-            <a
-              href={primaryChatLink()}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 text-sm font-semibold text-steel transition hover:text-accent"
-            >
-              <Instagram size={18} aria-hidden="true" />
-              {hasWhatsapp ? "أو راسلنا مباشرة" : "تابعنا على إنستغرام"}
-            </a>
+            {hasWhatsapp ? (
+              <a
+                href={primaryChatLink()}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2.5 rounded-full bg-[#25D366] px-6 py-3.5 text-base font-bold text-white shadow-[0_14px_36px_rgba(37,211,102,0.35)] transition hover:-translate-y-0.5 hover:bg-[#1eb85a]"
+              >
+                <MessageCircle size={20} aria-hidden="true" />
+                راسلنا واتساب
+              </a>
+            ) : (
+              <a
+                href={primaryChatLink()}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 text-sm font-semibold text-steel transition hover:text-accent"
+              >
+                <Instagram size={18} aria-hidden="true" />
+                تابعنا على إنستغرام
+              </a>
+            )}
           </motion.div>
 
           {/* خصائص المادة الثلاث */}
