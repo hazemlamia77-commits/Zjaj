@@ -1,0 +1,151 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "IBM Plex Sans Arabic", ui-sans-system, system-ui, "Segoe UI", sans-serif;
+  --font-latin: "Space Grotesk", "IBM Plex Sans Arabic", sans-serif;
+
+  --color-ink: #0b1114;
+  --color-coal: #10181d;
+  --color-panel: #141e24;
+  --color-panel2: #1a262e;
+  --color-mist: #eef2f3;
+  --color-paper: #f7f9fa;
+  --color-steel: #8fa1ab;
+  --color-steel-dark: #5a6d77;
+  --color-accent: #79c9dd;
+  --color-accent-deep: #2b7d94;
+  --color-ice: #d9eef4;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+}
+
+body {
+  background-color: var(--color-ink);
+  color: var(--color-paper);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--color-accent);
+  color: #08262f;
+}
+
+/* Visible keyboard focus everywhere */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Thin elegant scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #0d1418;
+}
+::-webkit-scrollbar-thumb {
+  background: #2b3d46;
+  border-radius: 8px;
+  border: 2px solid #0d1418;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #3d5563;
+}
+
+/* ---- Marquee (strip under hero) ---- */
+@keyframes marquee-slide {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee-track {
+  animation: marquee-slide 38s linear infinite;
+}
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* ---- Glass utility ---- */
+.glass-chip {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.04));
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+/* Fine blueprint grid texture for dark sections */
+.blueprint {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+/* Diagonal light streaks */
+.light-streaks {
+  background-image: repeating-linear-gradient(
+    -55deg,
+    rgba(255, 255, 255, 0.025) 0px,
+    rgba(255, 255, 255, 0.025) 1px,
+    transparent 1px,
+    transparent 90px
+  );
+}
+
+/* Inputs */
+.field {
+  width: 100%;
+  border-radius: 0.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.05);
+  padding: 0.8rem 1rem;
+  font-size: 0.95rem;
+  color: var(--color-paper);
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+.field::placeholder {
+  color: #7e939e;
+}
+.field:focus {
+  outline: none;
+  border-color: var(--color-accent);
+  background: rgba(255, 255, 255, 0.08);
+}
+.field-error {
+  border-color: #e26d6d !important;
+}
+select.field option {
+  color: #10181d;
+  background: #fff;
+}
+
+/* Hide number input spinners for dimension fields */
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .marquee-track {
+    animation: none;
+  }
+}
